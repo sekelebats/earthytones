@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEKELabs Blog</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<style>
+:root {
+  /* Skema Warna Earthy Tones (Mode Terang) */
+  --bg-color: #F5F5EC;
+  --text-color: #554C46;
+  --border-color: #E0DCCA;
+  --primary-color: #DDA843;
+  --primary-hover: #C59133;
+  --footer-color: #6F625E;
+  --navbar-bg: #EFEAE2;
+  --navbar-shadow: rgba(0,0,0,0.08);
+}
+
+body.dark-mode {
+  /* Skema Warna Earthy Tones (Mode Gelap) */
+  --bg-color: #2D2825;
+  --text-color: #E8E5D7;
+  --border-color: #544A41;
+  --primary-color: #EBB15E;
+  --primary-hover: #DDA843;
+  --footer-color: #E8E5D7;
+  --navbar-bg: #3D332D;
+  --navbar-shadow: rgba(0,0,0,0.2);
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out;
+}
+
+/* NAVBAR CONTAINER (untuk tampilan PC/Tablet) */
+.navbar-container {
+  margin: 20px auto 0;
+  max-width: 960px;
+  padding: 0 20px;
+  position: sticky;
+  top: 20px;
+  z-index: 1001;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 25px;
+  background-color: var(--navbar-bg);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px var(--navbar-shadow);
+  border: 1px solid var(--border-color);
+  transition: background-color 0.5s ease-in-out, border-color 0.5s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.navbar:hover {
+  box-shadow: 0 4px 12px var(--navbar-shadow);
+}
+
+.navbar-brand {
+  font-weight: 600;
+  font-size: 1.4em;
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+.dark-toggle {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  color: var(--primary-color);
+  user-select: none;
+  transition: color 0.2s;
+}
+.dark-toggle:hover {
+  color: var(--primary-hover);
+}
+
+/* DROPDOWN & FILTER CONTAINER (VERSI PENCARIAN) */
+.search-filter-container {
+  margin: 20px auto;
+  max-width: 960px;
+  padding: 0 20px;
+  position: sticky;
+  top: 90px;
+  z-index: 1000;
+  background-color: var(--bg-color);
+  padding-bottom: 20px;
+  transition: background-color 0.5s ease-in-out;
+}
+
+/* BAR PENCARIAN */
+.search-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 25px;
+  background-color: var(--navbar-bg);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px var(--navbar-shadow);
+  border: 1px solid var(--border-color);
+  transition: background-color 0.5s ease-in-out, border-color 0.5s ease-in-out, box-shadow 0.3s ease-in-out;
+  position: relative; /* Untuk posisi hasil pencarian */
+}
+
+.search-input {
+  flex-grow: 1;
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-size: 1em;
+  border-radius: 5px;
+  outline: none;
+  transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out, border-color 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--primary-color);
+}
+
+/* Hasil Pencarian */
+.search-results {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--navbar-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 4px 8px var(--navbar-shadow);
+  max-height: 250px;
+  overflow-y: auto;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: none;
+  z-index: 999;
+}
+
+.search-results.visible {
+  display: block;
+}
+
+.search-results li a {
+  display: block;
+  padding: 12px 25px;
+  text-decoration: none;
+  color: var(--text-color);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.search-results li a:hover {
+  background-color: var(--border-color);
+}
+
+/* CONTENT */
+.content {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+}
+
+/* Intro Section */
+.intro {
+  padding: 10px 0 20px 0;
+  text-align: left;
+}
+
+.intro h1 {
+  font-size: 1.8em;
+  margin-bottom: 5px;
+  color: var(--primary-color);
+}
+
+.intro p {
+  font-size: 1em;
+  line-height: 1.6;
+}
+
+/* Section Title */
+.section-title {
+  margin: 30px 0 10px 0;
+  font-size: 1.6em;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.post-preview {
+  padding: 25px 0;
+  border-bottom: 1px solid var(--border-color);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.post-preview:last-child {
+  border-bottom: none;
+}
+
+.post-preview img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.post-preview h2 {
+  margin: 0 0 10px 0;
+  font-weight: 600;
+  font-size: 1.5em;
+  color: var(--text-color);
+}
+
+.post-meta {
+  font-size: 0.9em;
+  color: #888;
+  margin-bottom: 15px;
+}
+
+.post-meta span {
+  margin-right: 15px;
+}
+
+.post-meta .tag {
+  background-color: var(--border-color);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+  color: var(--text-color);
+  text-transform: capitalize;
+}
+
+.read-more {
+  color: var(--primary-color);
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.read-more:hover {
+  text-decoration: underline;
+  color: var(--primary-hover);
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* FULL POST */
+.full-post-container {
+  margin-top: 20px; 
+  padding: 25px 0;
+  border-bottom: 1px solid var(--border-color);
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.close-btn {
+    cursor: pointer;
+    color: var(--primary-color);
+    text-decoration: none;
+    display: inline-block;
+    font-weight: 500;
+    font-size: 1.1em;
+    transition: all 0.2s ease-in-out;
+    padding: 10px 15px;
+    border: 2px solid var(--primary-color);
+    border-radius: 50px;
+    background-color: transparent;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.close-btn:hover {
+    color: var(--navbar-bg);
+    background-color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.full-post-content {
+    padding-top: 15px; 
+}
+
+#selected-post-container .section-title {
+    display: none;
+}
+
+.full-post-content h2 {
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: 2.2em;
+  margin-bottom: 20px;
+}
+
+.full-post-content p {
+  line-height: 1.8;
+  margin-bottom: 20px;
+  font-size: 1em;
+  color: var(--text-color);
+}
+
+.full-post-content img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+/* Social Share */
+.social-share-container {
+  padding: 20px 0;
+  border-top: 1px solid var(--border-color);
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.social-share-container h4 {
+  margin-top: 0;
+  margin-bottom: 0;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin-right: 8px;
+}
+
+.social-share-container a {
+  display: inline-flex;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+
+.social-share-container a:hover {
+  transform: translateY(-2px);
+}
+
+.social-share-container svg {
+  width: 28px;
+  height: 28px;
+  transition: fill 0.2s;
+}
+
+/* Warna ikon */
+.share-twitter svg { fill: #1DA1F2; }
+.share-facebook svg { fill: #1877F2; }
+.share-linkedin svg { fill: #0A66C2; }
+.share-whatsapp svg { fill: #25D366; }
+
+/* Komentar */
+.comments-section {
+  padding: 20px 0;
+  border-top: 1px solid var(--border-color);
+  margin-top: 30px;
+}
+
+.comments-section h4 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.comment-form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+.comment-form input[type="text"],
+.comment-form input[type="email"],
+.comment-form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  box-sizing: border-box; 
+  transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out, border-color 0.2s;
+}
+
+.comment-form input[type="text"]:focus,
+.comment-form input[type="email"]:focus,
+.comment-form textarea:focus {
+  border-color: var(--primary-color);
+  outline: none;
+}
+
+.comment-form textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.comment-form button {
+  background-color: var(--primary-color);
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.comment-form button:hover {
+  background-color: var(--primary-hover);
+}
+
+/* Bagian Link Tambahan (Contact & About Us) */
+.post-meta-links {
+  text-align: center;
+  margin-top: 30px;
+  padding-bottom: 20px;
+}
+
+.post-meta-links a {
+  color: var(--text-color);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9em;
+  margin: 0 10px;
+  transition: color 0.2s;
+}
+
+.post-meta-links a:hover {
+  color: var(--primary-color);
+}
+
+/* FOOTER CONTAINER */
+.footer-container {
+  margin: 40px auto 20px;
+  max-width: 960px;
+  padding: 0 20px;
+}
+
+.footer {
+  text-align: center;
+  padding: 15px 25px;
+  background-color: var(--navbar-bg);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px var(--navbar-shadow);
+  border: 1px solid var(--border-color);
+  transition: background-color 0.5s ease-in-out, border-color 0.5s ease-in-out, box-shadow 0.3s ease-in-out;
+  color: var(--footer-color);
+  font-size: 0.9em;
+}
+
+.footer:hover {
+  box-shadow: 0 4px 12px var(--navbar-shadow);
+}
+
+/* BACK TO TOP BUTTON */
+#back-to-top {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  background-color: var(--primary-color);
+  color: var(--navbar-bg);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5em;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+  z-index: 999;
+}
+
+#back-to-top.show {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* MEDIA QUERIES */
+/* Mobile adjustments (<= 600px) */
+@media (max-width: 600px) {
+  .navbar-container {
+    margin: 0;
+    padding: 0;
+    position: sticky;
+    top: 0;
+  }
+  .navbar {
+    padding: 15px 20px;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+  .navbar-brand {
+    font-size: 1.2em;
+  }
+  .search-filter-container {
+    margin: 10px 0;
+    padding: 0 10px;
+    top: 60px;
+  }
+  .search-filter-bar {
+    padding: 10px 15px;
+  }
+  .search-results {
+    border-radius: 0 0 10px 10px;
+  }
+  .search-results li a {
+    padding: 10px 15px;
+  }
+  .content {
+    padding: 10px;
+  }
+  .intro {
+    padding: 15px 0 10px 0;
+    text-align: left;
+  }
+  .intro h1 {
+    font-size: 1.5em;
+  }
+  .intro p {
+    font-size: 0.9em;
+  }
+  .post-preview {
+    padding: 20px 0;
+  }
+  .post-preview img {
+    border-radius: 8px;
+  }
+  .post-preview h2 {
+    font-size: 1.3em;
+  }
+  .post-meta {
+    font-size: 0.8em;
+  }
+  .full-post {
+    padding: 20px;
+  }
+  .full-post-content {
+    padding-top: 10px;
+    margin: 10px;
+  }
+  .full-post-content h2 {
+    font-size: 1.8em;
+  }
+  .full-post-content p {
+    font-size: 0.95em;
+  }
+  .close-btn {
+    font-size: 1em;
+    padding: 8px 12px;
+    margin-top: 10px;
+    margin-bottom: 10px; 
+  }
+  .social-share-container {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .social-share-container h4 {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  .social-share-container a {
+    display: block;
+    width: auto;
+  }
+  .footer-container {
+    margin: 20px 0;
+    padding: 0;
+  }
+  .footer {
+    padding: 15px 20px;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+  #back-to-top {
+    bottom: 20px;
+    right: 20px;
+    width: 45px;
+    height: 45px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="navbar-container">
+    <nav class="navbar">
+        <a href="#" class="navbar-brand">SEKELabs</a>
+        <span class="dark-toggle" onclick="toggleDarkMode()">
+            <span id="toggle-icon">🌞</span> Dark
+        </span>
+    </nav>
+</div>
+
+<div class="search-filter-container">
+  <div class="search-filter-bar">
+    <input type="text" id="search-input" class="search-input" placeholder="Cari artikel...">
+    <ul id="search-results" class="search-results"></ul>
+  </div>
+</div>
+
+<div class="content" id="main-content">
+    <div class="intro">
+        <h1>Selamat datang di blog kami!</h1>
+        <p>Temukan berbagai artikel menarik, tips, dan wawasan terbaru dari kami.</p>
+    </div>
+
+    <h2 class="section-title">Artikel Terbaru</h2>
+
+    <div id="latest-posts-container"></div>
+</div>
+
+<div id="selected-post-container" class="content" style="display: none;"></div>
+
+<div class="footer-container">
+    <footer class="footer">
+        &copy; 2025 SEKELabs. All rights reserved.
+    </footer>
+</div>
+
+<a href="#" id="back-to-top">↑</a>
+
+<script>
+const posts = [
+    {
+    id: 10,
+    title: "Mengoptimalkan Performa Website dengan Teknologi Cache",
+    category: "Technology",
+    author: "Rizky B.",
+    date: "25 Juli 2024",
+    image: "https://placehold.co/800x400/DDA843/554C46?text=Web+Caching",
+    preview: "Pelajari bagaimana caching dapat meningkatkan kecepatan loading website Anda secara signifikan.",
+    full: `
+      <p>Kecepatan website adalah salah satu faktor kunci yang memengaruhi pengalaman pengguna dan peringkat SEO. Salah satu cara paling efektif untuk mengoptimalkan performa adalah dengan menerapkan teknologi caching.</p>
+      <p>Caching bekerja dengan menyimpan salinan aset statis seperti gambar, CSS, dan JavaScript di browser pengguna atau server, sehingga tidak perlu mengunduhnya lagi setiap kali mengunjungi halaman. Dengan demikian, waktu loading dapat berkurang drastis.</p>
+      <img src="https://placehold.co/800x400/554C46/EBB15E?text=Meningkatkan+Kecepatan+Website" alt="Meningkatkan Kecepatan Website">
+      <p>Ada beberapa jenis caching yang bisa diterapkan, seperti browser caching, server caching, dan CDN (Content Delivery Network). Masing-masing memiliki peran penting dalam memastikan konten Anda terkirim secepat mungkin kepada pengunjung, terlepas dari lokasi geografis mereka.</p>
+    `
+  },
+  {
+    id: 9,
+    title: "5 Destinasi Wisata Terbaik untuk Solo Traveler",
+    category: "Travel",
+    author: "Santi M.",
+    date: "22 Juli 2024",
+    image: "https://placehold.co/800x400/554C46/DDA843?text=Solo+Travel",
+    preview: "Rekomendasi tempat-tempat menarik yang aman dan ramah bagi para solo traveler.",
+    full: `
+      <p>Bepergian sendirian atau solo traveling menawarkan kebebasan dan kesempatan untuk menemukan diri sendiri. Namun, memilih destinasi yang tepat sangatlah penting untuk memastikan perjalanan Anda aman dan menyenangkan.</p>
+      <p>Dari pegunungan yang tenang hingga kota-kota metropolitan yang ramai, dunia menawarkan banyak pilihan. Kami merekomendasikan lima destinasi yang tidak hanya indah tetapi juga dikenal karena keramahan penduduknya dan keamanan bagi para pelancong tunggal.</p>
+      <img src="https://placehold.co/800x400/DDA843/554C46?text=Pemandangan+Indah" alt="Pemandangan Indah">
+      <p>Beberapa destinasi terbaik termasuk Kyoto di Jepang, yang terkenal dengan kuil dan taman zen, hingga Islandia, dengan pemandangan alamnya yang menakjubkan. Setiap tempat ini menawarkan pengalaman unik dan tak terlupakan bagi mereka yang berani menjelajah sendirian.</p>
+    `
+  },
+  {
+    id: 8,
+    title: "Cara Memulai Hobi Berkebun di Lahan Sempit",
+    category: "Lifestyle",
+    author: "Adi P.",
+    date: "19 Juli 2024",
+    image: "https://placehold.co/800x400/DDA843/554C46?text=Berkebun+Minimalis",
+    preview: "Tips dan trik praktis untuk menanam sayuran atau bunga di apartemen atau rumah kecil.",
+    full: `
+      <p>Berkebun tidak harus membutuhkan lahan yang luas. Dengan sedikit kreativitas, Anda bisa menciptakan taman mini yang produktif di balkon, teras, atau bahkan di dalam ruangan. Hobi ini tidak hanya menyenangkan tetapi juga bisa menghasilkan bahan makanan segar.</p>
+      <p>Mulailah dengan memilih tanaman yang cocok untuk ruangan kecil, seperti herba, sayuran daun, atau bunga hias. Gunakan pot vertikal atau rak bertingkat untuk menghemat ruang. Pastikan tanaman Anda mendapatkan cahaya matahari yang cukup dan disiram secara rutin.</p>
+      <img src="https://placehold.co/800x400/554C46/EBB15E?text=Taman+Vertikal" alt="Taman Vertikal">
+      <p>Memulai berkebun di lahan sempit adalah cara yang bagus untuk mendekatkan diri dengan alam. Bahkan, hanya dengan beberapa pot kecil, Anda bisa menikmati kepuasan melihat tanaman Anda tumbuh dan berbunga.</p>
+    `
+  },
+  {
+    id: 7,
+    title: "Panduan Lengkap Memulai Bisnis Online",
+    category: "Business",
+    author: "Sarah J.",
+    date: "17 Juli 2024",
+    image: "https://placehold.co/800x400/554C46/DDA843?text=Bisnis+Online",
+    preview: "Langkah-langkah esensial dari ide hingga pemasaran untuk bisnis online yang sukses.",
+    full: `
+      <p>Dunia digital telah membuka pintu bagi siapa pun untuk memulai bisnis. Memulai bisnis online tidak harus rumit, tetapi membutuhkan perencanaan yang matang. Panduan ini akan membawa Anda melalui setiap tahapan pentingnya.</p>
+      <p>Pertama, temukan ide produk atau layanan yang unik dan memiliki pasar. Selanjutnya, buat rencana bisnis yang mencakup target audiens, strategi pemasaran, dan model keuangan. Jangan lupa untuk membangun kehadiran online yang kuat melalui website dan media sosial.</p>
+      <img src="https://placehold.co/800x400/DDA843/554C46?text=Strategi+Pemasaran" alt="Strategi Pemasaran">
+      <p>Kunci keberhasilan bisnis online adalah adaptasi dan konsistensi. Teruslah belajar dari data dan umpan balik pelanggan untuk menyempurnakan produk dan layanan Anda. Dengan dedikasi, bisnis online Anda bisa berkembang pesat.</p>
+    `
+  },
+  {
+    id: 6,
+    title: "Tren Terbaru dalam Desain Interior Minimalis",
+    category: "Lifestyle",
+    author: "Daniel K.",
+    date: "15 Juli 2024",
+    image: "https://placehold.co/800x400/DDA843/554C46?text=Desain+Minimalis",
+    preview: "Inspirasi desain interior minimalis modern yang fungsional dan estetis.",
+    full: `
+      <p>Desain interior minimalis terus berevolusi, memadukan fungsionalitas dengan estetika yang bersih. Tren terbaru berfokus pada penggunaan bahan-bahan alami, palet warna netral, dan pencahayaan yang menciptakan suasana tenang dan nyaman.</p>
+      <p>Elemen kunci dari tren ini adalah "less is more." Artinya, setiap item di ruangan memiliki tujuan. Pilih furnitur dengan garis yang sederhana dan bersih, serta hindari dekorasi yang berlebihan. Kayu, linen, dan keramik menjadi pilihan populer untuk memberikan tekstur dan kehangatan.</p>
+      <img src="https://placehold.co/800x400/554C46/EBB15E?text=Ruang+Tidur+Minimalis" alt="Ruang Tidur Minimalis">
+      <p>Pencahayaan juga memainkan peran penting. Gunakan pencahayaan alami semaksimal mungkin, dan tambahkan lampu dengan desain sederhana untuk menciptakan nuansa yang lembut di malam hari. Dengan mengikuti tren ini, Anda bisa menciptakan ruang yang tidak hanya indah tetapi juga menenangkan.</p>
+    `
+  },
+  {
+    id: 5,
+    title: "Mengenal Lebih Dekat ChatGPT dan Masa Depan Bahasa AI",
+    category: "Technology",
+    author: "Fajar A.",
+    date: "14 Juli 2024",
+    image: "https://placehold.co/800x400/DDA843/554C46?text=Masa+Depan+AI",
+    preview: "Bagaimana chatbot AI seperti ChatGPT mengubah cara kita berinteraksi dengan teknologi.",
+    full: `
+      <p>Dalam beberapa tahun terakhir, kecerdasan buatan (AI) telah berkembang pesat. Salah satu inovasi paling menonjol adalah kemunculan model bahasa besar seperti ChatGPT. Chatbot ini tidak hanya mampu menjawab pertanyaan, tetapi juga menulis puisi, membuat kode, bahkan berinteraksi dengan cara yang terasa sangat alami.</p>
+      <p>Awalnya, model bahasa AI sederhana dan hanya bisa merespons perintah-perintah dasar. Namun, dengan kemajuan teknologi, khususnya dalam bidang machine learning, model-model ini kini dilatih dengan triliunan data teks, memungkinkan mereka untuk memahami konteks dan nuansa bahasa yang lebih kompleks.</p>
+      <img src="https://placehold.co/800x400/554C46/EBB15E?text=AI+dan+Interaksi+Manusia" alt="AI dan Interaksi Manusia">
+      <p>Penggunaan AI dalam kehidupan sehari-hari semakin tak terhindarkan. Mulai dari asisten virtual di ponsel kita hingga sistem otomatisasi di tempat kerja. Masa depan bahasa AI diprediksi akan semakin terintegrasi dalam berbagai sektor, dari pendidikan, kesehatan, hingga industri kreatif. Ini akan membuka peluang baru, tetapi juga menimbulkan tantangan etika dan sosial yang perlu kita hadapi.</p>
+    `
+  },
+  {
+    id: 4,
+    title: "Rahasia Membuat Kopi Sempurna di Rumah",
+    category: "Food",
+    author: "Rani P.",
+    date: "10 Juli 2024",
+    image: "https://placehold.co/800x400/554C46/DDA843?text=Kopi+Sempurna",
+    preview: "Ingin secangkir kopi seenak buatan barista? Simak tips dan triknya di sini.",
+    full: `
+      <p>Secangkir kopi yang nikmat tidak harus selalu dibeli dari kafe. Dengan sedikit pengetahuan dan alat yang tepat, Anda bisa membuat kopi berkualitas layaknya barista di rumah. Rahasia utamanya terletak pada tiga elemen: biji kopi, metode seduh, dan rasio air.</p>
+      <p>Pertama, pilih biji kopi yang segar dan berkualitas. Biji kopi yang baru digiling akan menghasilkan aroma dan rasa yang jauh lebih kaya. Giling biji kopi tepat sebelum diseduh untuk mempertahankan kesegarannya. <br><br>
+      <img src="https://placehold.co/800x400/DDA843/554C46?text=Proses+Menggiling+Biji+Kopi" alt="Proses Menggiling Biji Kopi">
+      <br><br>
+      Kedua, perhatikan metode seduh Anda. Apakah Anda suka V60, French Press, atau Aeropress? Setiap metode menghasilkan karakter rasa yang berbeda. Ketiga, pastikan rasio air dengan bubuk kopi sudah tepat, umumnya 1:15 atau 1:16. Rasio ini akan memengaruhi kekuatan dan keseimbangan rasa kopi.</p>
+      <p>Dengan mengikuti tips sederhana ini, Anda bisa menikmati secangkir kopi buatan sendiri yang sempurna setiap pagi. Selamat mencoba!</p>
+    `
+  },
+  {
+    id: 3,
+    title: "Membangun AI dari Nol",
+    category: "Technology",
+    author: "Yoga D.",
+    date: "20 Juni 2024",
+    image: "https://placehold.co/800x400/DDA843/554C46?text=Teknologi+AI",
+    preview: "Pelajari langkah-langkah dasar untuk membangun model AI pertama Anda.",
+    full: "Ini adalah konten lengkap tentang AI. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed lacinia, erat sit amet mollis tincidunt."
+  },
+  {
+    id: 2,
+    title: "Resep Kopi Dalgona di Rumah",
+    category: "Food",
+    author: "Citra H.",
+    date: "15 Juni 2024",
+    image: "https://placehold.co/800x400/554C46/DDA843?text=Dalgona+Coffee",
+    preview: "Resep mudah dan cepat untuk membuat Dalgona Coffee yang viral.",
+    full: "Ini adalah konten lengkap tentang Kopi Dalgona. Praesent commodo cursus magna, vel scelerisque nisl consectetur et. Cras justo odio, dapibus ac facilisis in, egestas eget quam."
+  },
+  {
+    id: 1,
+    title: "Tips Produktivitas untuk Freelancer",
+    category: "Lifestyle",
+    author: "Budi S.",
+    date: "01 Juni 2024",
+    image: "https://placehold.co/800x400/DDA843/554C46?text=Tips+Freelancer",
+    preview: "Temukan cara untuk tetap fokus dan produktif saat bekerja dari mana saja.",
+    full: "Ini adalah konten lengkap tentang tips produktivitas. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed lacinia, erat sit amet mollis tincidunt."
+  }
+];
+
+// Elemen HTML
+const searchInput = document.getElementById('search-input');
+const searchResultsList = document.getElementById('search-results');
+const mainContent = document.getElementById('main-content');
+const latestPostsContainer = document.getElementById('latest-posts-container');
+const selectedPostContainer = document.getElementById('selected-post-container');
+
+// Fungsi untuk menampilkan artikel terbaru
+function renderLatestPosts() {
+  const latestPosts = posts.sort((a,b)=>b.id-a.id).slice(0, 5); // Ambil 5 artikel terbaru
+  latestPostsContainer.innerHTML = '';
+  latestPosts.forEach(post => {
+    const previewDiv = document.createElement('div');
+    previewDiv.className = 'post-preview';
+    previewDiv.style.animationDelay = `${(5 - latestPosts.indexOf(post)) * 0.1}s`; // Tambahkan delay
+    previewDiv.innerHTML = `
+      <img src="${post.image}" alt="${post.title} Image">
+      <h2>${post.title}</h2>
+      <div class="post-meta">
+        <span>Oleh ${post.author}</span>
+        <span>|</span>
+        <span>${post.date}</span>
+        <span class="tag">${post.category}</span>
+      </div>
+      <p>${post.preview} <a href="#" class="read-more" onclick="openPost(${post.id}); return false;">Read More</a></p>
+    `;
+    latestPostsContainer.appendChild(previewDiv);
+  });
+}
+
+// Fungsi untuk membuka artikel lengkap
+function openPost(id) {
+  const post = posts.find(p => p.id === id);
+  if (!post) {
+    console.error('Artikel tidak ditemukan.');
+    return;
+  }
+  
+  const articleUrl = encodeURIComponent(window.location.href);
+  const articleTitle = encodeURIComponent(post.title);
+  
+  selectedPostContainer.innerHTML = `
+      <h2 class="section-title">Artikel Terpilih</h2>
+      <div class="full-post-container">
+          <a href="#" class="close-btn" onclick="closePost(); return false;">← Kembali</a>
+          <div class="full-post-content">
+              <h2>${post.title}</h2>
+              <div class="post-meta">
+                <span>Oleh ${post.author}</span>
+                <span>|</span>
+                <span>${post.date}</span>
+                <span class="tag">${post.category}</span>
+              </div>
+              <img src="${post.image}" alt="${post.title} Image">
+              ${post.full}
+              
+              <div class="social-share-container">
+                  <h4>Bagikan Artikel Ini</h4>
+                  <a href="https://twitter.com/intent/tweet?text=${articleTitle}&url=${articleUrl}" target="_blank" class="share-twitter">
+                    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Twitter</title><path d="M18.244 2.25h3.308l-7.227 8.261 8.502 11.239H16.13l-5.216-6.848L4.78 21.02H1.492l7.393-8.485L.896 2.25H8.08L12.071 8.312zm-1.161 17.52h1.833L7.151 4.148H5.25z"/></svg>
+                  </a>
+                  <a href="https://www.facebook.com/sharer/sharer.php?u=${articleUrl}" target="_blank" class="share-facebook">
+                    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Facebook</title><path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24h11.498v-8.774H9.674V11.25h3.149V8.583c0-3.111 1.893-4.803 4.657-4.803.953 0 1.872.07 2.8-.137v2.75l-1.62.001c-1.503 0-1.795.715-1.795 1.763v2.313h3.058l-.4 3.125h-2.657V24h6.115c.732 0 1.325-.593 1.325-1.325V1.325C24 .593 23.407 0 22.675 0"/></svg>
+                  </a>
+                  <a href="https://www.linkedin.com/shareArticle?mini=true&url=${articleUrl}&title=${articleTitle}" target="_blank" class="share-linkedin">
+                    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>LinkedIn</title><path d="M20.447 20.452h-3.554v-5.568c0-1.328-.027-2.915-1.777-2.915-1.777 0-2.045 1.388-2.045 2.822v5.661H9.554V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.606 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.248a2.152 2.152 0 0 1-2.146-2.146c0-1.185.97-2.147 2.146-2.147 1.186 0 2.147.962 2.147 2.147 0 1.184-.961 2.146-2.147 2.146zm-1.775 13.204h3.55v-11.75H3.562v11.75zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.458c.98 0 1.772-.773 1.772-1.729V1.729C24 .774 23.208 0 22.225 0"/></svg>
+                  </a>
+                  <a href="https://api.whatsapp.com/send?text=${articleTitle}%20${articleUrl}" target="_blank" class="share-whatsapp">
+                    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>WhatsApp</title><path d="M12.04 2.872c-5.834 0-10.57 4.736-10.57 10.57 0 1.98.54 3.84 1.48 5.42L1.04 22.56l4.24-1.11c1.55.84 3.32 1.3 5.24 1.3 5.835 0 10.57-4.735 10.57-10.57S17.875 2.872 12.04 2.872zm4.3 12.59c-.24.58-.68.74-1.2.78-.52.04-.98.08-1.52-.16-.54-.24-1.25-.66-2.17-1.42-.92-.76-1.53-1.65-2-2.58-.46-.94-.04-1.46.36-1.86.36-.36.78-.42 1.04-.42s.54.02.82.76c.28.74.88 1.48 1.02 1.62.16.14.3.16.58.02.28-.14.7-.26 1.04-.54.34-.28.58-.46.8-.24.22.2.3.56.24.96-.06.4-.3.62-.36.68zM12.04 4.54a8.88 8.88 0 0 1 8.88 8.88c0 2.22-.58 4.3-1.62 6.08l-1.62 1.6c.12.18.2.28.32.4l1.32.72-.94 1.88-1.7-.82c-.14-.08-.3-.14-.46-.22-1.6.86-3.4 1.3-5.3 1.3-4.9 0-8.88-3.98-8.88-8.88s3.98-8.88 8.88-8.88z"/></svg>
+                  </a>
+              </div>
+
+              <div class="comments-section">
+                  <h4>Komentar Pembaca</h4>
+                  <form class="comment-form">
+                      <label for="comment-name">Nama:</label>
+                      <input type="text" id="comment-name" placeholder="Nama Anda" required>
+                      
+                      <label for="comment-email">Email:</label>
+                      <input type="email" id="comment-email" placeholder="Email Anda" required>
+                      
+                      <label for="comment-text">Komentar:</label>
+                      <textarea id="comment-text" placeholder="Tulis komentar Anda di sini..." required></textarea>
+                      
+                      <button type="submit">Kirim Komentar</button>
+                  </form>
+              </div>
+
+              <div class="post-meta-links">
+                  <a href="mailto:your.email@example.com">Contact</a>
+                  <a href="about.html">About Us</a>
+              </div>
+          </div>
+      </div>
+  `;
+  mainContent.style.display = 'none';
+  selectedPostContainer.style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Fungsi untuk kembali ke halaman utama
+function closePost() {
+  selectedPostContainer.innerHTML = '';
+  selectedPostContainer.style.display = 'none';
+  mainContent.style.display = 'block';
+  searchInput.value = ''; // Reset input pencarian
+  searchResultsList.innerHTML = ''; // Sembunyikan hasil pencarian
+  searchResultsList.classList.remove('visible');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Fungsi untuk mode gelap/terang
+function toggleDarkMode() {
+    const body = document.body;
+    body.classList.toggle('dark-mode');
+    const icon = document.getElementById('toggle-icon');
+    if (body.classList.contains('dark-mode')) {
+        icon.textContent = '🌙';
+    } else {
+        icon.textContent = '🌞';
+    }
+}
+
+// Fungsi untuk tombol "Kembali ke Atas"
+window.onscroll = function() {
+    const backToTopBtn = document.getElementById("back-to-top");
+    if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+        backToTopBtn.classList.add('show');
+    } else {
+        backToTopBtn.classList.remove('show');
+    }
+};
+
+// Event Listeners
+document.addEventListener('DOMContentLoaded', () => {
+  renderLatestPosts();
+});
+
+// Listener untuk input pencarian
+searchInput.addEventListener('input', (e) => {
+  const query = e.target.value.toLowerCase();
+  searchResultsList.innerHTML = '';
+
+  if (query.length > 0) {
+    const filteredPosts = posts.filter(post => 
+      post.title.toLowerCase().includes(query)
+    ).sort((a, b) => b.id - a.id);
+
+    if (filteredPosts.length > 0) {
+      filteredPosts.forEach(post => {
+        const li = document.createElement('li');
+        li.innerHTML = `<a href="#" onclick="openPost(${post.id}); return false;">${post.title}</a>`;
+        searchResultsList.appendChild(li);
+      });
+      searchResultsList.classList.add('visible');
+    } else {
+      const li = document.createElement('li');
+      li.textContent = "Tidak ada hasil ditemukan.";
+      searchResultsList.appendChild(li);
+      searchResultsList.classList.add('visible');
+    }
+  } else {
+    searchResultsList.classList.remove('visible');
+  }
+});
+
+// Sembunyikan hasil pencarian saat mengklik di luar
+document.addEventListener('click', (e) => {
+  if (!searchResultsList.contains(e.target) && e.target !== searchInput) {
+    searchResultsList.classList.remove('visible');
+  }
+});
+
+</script>
+
+</body>
+</html>
